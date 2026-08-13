@@ -1,0 +1,50 @@
+name: Manutenzione settimanale
+
+# Ogni lunedi mattina apre una issue con lo stato dei numeri in lavorazione:
+# quali cartelle in outputs/newsletter non hanno ancora l'HTML, il mockup o
+# il messaggio di accompagnamento. Serve a non arrivare al giovedi scoprendo
+# che manca un pezzo del pacchetto.
+#
+# workflow_dispatch mette il pulsante "Run workflow" nella scheda Actions,
+# cosi si prova subito senza aspettare lunedi. Utile anche perche' finche'
+# non lo lanci a mano una volta, la pianificazione a volte non parte.
+
+on:
+  schedule:
+    # 05:00 UTC = 07:00 in Italia con l'ora legale, 06:00 con l'ora solare.
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  manutenzione:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Guarda le cartelle dentro outputs/.
+
+            Per ognuna delle ultime sei per data, controlla se ci sono
+            i pezzi che per te compongono un lavoro finito. Cambia questo
+            elenco con i tuoi: qui sotto c'e' un esempio.
+            - il testo
+            - la versione impaginata
+            - almeno un'immagine
+
+            Apri una sola issue intitolata "Stato dei lavori"
+            con una tabella: cartella, cosa c'e', cosa manca.
+            Se non manca niente da nessuna parte, non aprire nessuna issue.
+            Non modificare nessun file.
+          claude_args: |
+            --max-turns 12
+            --allowedTools "Read,Glob,Grep,mcp__github__issue_write"

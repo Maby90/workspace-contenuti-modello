@@ -1,0 +1,19 @@
+# Chiavi e segreti: non entrano mai.
+# Una chiave finita qui dentro resta nella storia anche dopo che la cancelli:
+# se succede, vai sul servizio e revocala.
+.env
+.env.*
+*.key
+*-key
+.claude/settings.local.json
+
+# Roba di sistema del Mac
+.DS_Store
+.AppleDouble
+
+# File pesanti che si rigenerano da soli
+node_modules/
+*.mov
+*.mp4
+*.zip
+__pycache__/

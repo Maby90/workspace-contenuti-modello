@@ -1,0 +1,13 @@
+{
+  "name": "il-mio-catalogo",
+  "owner": {
+    "name": "Il tuo nome"
+  },
+  "plugins": [
+    {
+      "name": "skill-esempio",
+      "source": "./plugins/skill-esempio",
+      "description": "Sostituisci questa descrizione con quella della tua skill"
+    }
+  ]
+}
